@@ -3,7 +3,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HAPPY NEW YEAR 2027</title>
 
 <style>
@@ -47,7 +47,10 @@ body{
  font-weight:900;
  color:#d8f5ff;
  margin:15px 0;
- text-shadow:0 0 8px white,0 0 20px #62caff,0 0 45px #36aaff;
+ text-shadow:
+ 0 0 8px white,
+ 0 0 20px #62caff,
+ 0 0 45px #36aaff;
 }
 
 .main-title{
@@ -55,6 +58,7 @@ body{
  font-weight:900;
  color:#102b4d;
  margin:10px 0;
+ text-shadow:0 0 12px #ffffffcc;
 }
 
 .divider{
@@ -111,7 +115,7 @@ button{
  color:#315b7c;
 }
 
-/* 새해 축하 화면 */
+/* 새해 폭죽 화면 */
 #celebration{
  display:none;
  position:fixed;
@@ -168,9 +172,13 @@ button{
 <body>
 
 <div class="container">
+
  <div class="subtitle">A NEW BEGINNING</div>
+
  <div class="year">2027!!</div>
+
  <div class="main-title">새해 축하</div>
+
  <div class="subtitle">HAPPY NEW YEAR</div>
 
  <div class="divider"></div>
@@ -189,7 +197,7 @@ button{
  </div>
 
  <button onclick="showPanel('greeting')">
-  주안이가 새해 축하글
+  서린이가 새해 축하글
  </button>
 
  <div class="panel" id="greeting">
@@ -198,6 +206,7 @@ button{
  </div>
 
  <div class="brand">- seorin -</div>
+
 </div>
 
 <div id="celebration">
@@ -211,21 +220,22 @@ const target = new Date("2027-01-01T00:00:00+09:00").getTime();
 let celebrated = false;
 
 function showPanel(id){
- document.querySelectorAll(".panel").forEach(p=>{
-  p.style.display="none";
+ document.querySelectorAll(".panel").forEach(panel=>{
+  panel.style.display="none";
  });
+
  const panel=document.getElementById(id);
  panel.style.display="block";
 }
 
 function update(){
  const now=new Date();
- const koreaNow=now.toLocaleTimeString("ko-KR",{
+
+ document.getElementById("clock").textContent=
+ now.toLocaleTimeString("ko-KR",{
   timeZone:"Asia/Seoul",
   hour12:false
  });
-
- document.getElementById("clock").textContent=koreaNow;
 
  document.getElementById("date").textContent=
  now.toLocaleDateString("ko-KR",{
@@ -247,7 +257,8 @@ function update(){
   document.getElementById("timer").textContent=
    `${d}일 ${h}시간 ${m}분 ${s}초`;
  }else{
-  document.getElementById("timer").textContent="HAPPY NEW YEAR 2027!!!";
+  document.getElementById("timer").textContent=
+   "HAPPY NEW YEAR 2027!!!";
 
   if(!celebrated){
    celebrated=true;
@@ -269,6 +280,7 @@ function startCelebration(){
   canvas.width=window.innerWidth;
   canvas.height=window.innerHeight;
  }
+
  resize();
  window.addEventListener("resize",resize);
 
@@ -302,7 +314,7 @@ function startCelebration(){
    lastBurst=time;
   }
 
-  particles.forEach((p)=>{
+  particles.forEach(p=>{
    p.x+=p.vx;
    p.y+=p.vy;
    p.vy+=0.025;
@@ -315,6 +327,7 @@ function startCelebration(){
   });
 
   particles=particles.filter(p=>p.life>0);
+
   requestAnimationFrame(animate);
  }
 
