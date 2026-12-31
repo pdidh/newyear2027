@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HAPPY NEW YEAR 2027</title>
+<title>새해 축하 2027</title>
 
 <style>
 *{box-sizing:border-box}
@@ -12,253 +12,241 @@
 body{
  margin:0;
  min-height:100vh;
- padding:35px 18px;
- font-family:Arial,sans-serif;
+ color:white;
  text-align:center;
- color:#102d50;
+ font-family:Arial,"Apple SD Gothic Neo",sans-serif;
+ overflow-x:hidden;
  background:
- radial-gradient(ellipse at 15% 20%,#fff 0 8%,transparent 28%),
- radial-gradient(ellipse at 85% 35%,#fff 0 9%,transparent 30%),
- radial-gradient(ellipse at 50% 90%,#d9f1ff 0 10%,transparent 35%),
- linear-gradient(145deg,#9bdcff,#d8f2ff,#82c9f5);
- background-attachment:fixed;
+ radial-gradient(ellipse at 50% 42%,#ffe1c7 0%,#ffb6a8 18%,transparent 48%),
+ radial-gradient(ellipse at 15% 25%,#ff8da9 0%,transparent 42%),
+ radial-gradient(ellipse at 90% 30%,#a88bd7 0%,transparent 43%),
+ linear-gradient(180deg,#4c477f,#9b6b9e 30%,#e98b9c 65%,#ffc49b);
 }
 
-.container{
- max-width:650px;
- margin:35px auto;
- padding:35px 20px;
- border:1px solid #ffffffaa;
- border-radius:28px;
- background:#ffffff59;
- backdrop-filter:blur(12px);
- box-shadow:0 15px 45px #24699926;
+.cloud{
+ position:fixed;
+ width:180px;
+ height:65px;
+ border-radius:50%;
+ background:#fff4f0;
+ filter:blur(20px);
+ opacity:.25;
+ animation:float 12s ease-in-out infinite alternate;
+ pointer-events:none;
+}
+.cloud.one{top:18%;left:-50px}
+.cloud.two{top:55%;right:-70px;animation-delay:3s}
+
+@keyframes float{
+ to{transform:translateX(100px)}
 }
 
-.subtitle{
- letter-spacing:5px;
- font-size:13px;
- font-weight:bold;
- color:#315b7c;
+.sparkle{
+ position:fixed;
+ width:4px;
+ height:4px;
+ border-radius:50%;
+ background:white;
+ box-shadow:0 0 12px white;
+ animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+ to{opacity:.2;transform:scale(.5)}
+}
+
+main{
+ position:relative;
+ z-index:2;
+ padding:65px 18px 40px;
 }
 
 .year{
- font-size:clamp(65px,16vw,110px);
+ font-size:clamp(65px,18vw,110px);
  font-weight:900;
- color:#d8f5ff;
- margin:15px 0;
- text-shadow:
- 0 0 8px white,
- 0 0 20px #62caff,
- 0 0 45px #36aaff;
+ letter-spacing:4px;
+ text-shadow:0 0 20px #fff,0 0 45px #ffb3e0;
 }
 
 .main-title{
- font-size:clamp(35px,9vw,55px);
+ font-size:clamp(35px,10vw,58px);
  font-weight:900;
- color:#102b4d;
- margin:10px 0;
- text-shadow:0 0 12px #ffffffcc;
+ margin:8px 0 35px;
+ color:#fff;
+ text-shadow:0 0 8px #fff,0 0 20px #ffb3df,0 0 38px #ff75b9;
 }
 
-.divider{
- width:75px;
- height:3px;
- background:white;
- margin:25px auto;
- border-radius:10px;
-}
-
-.clock{
- font-size:clamp(23px,6vw,34px);
- font-weight:bold;
- color:#173b60;
- margin:20px 0;
-}
-
-.date{
- font-size:14px;
- color:#315b7c;
- margin-top:8px;
+/* 버튼 전체 배치 */
+.buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ max-width:440px;
+ margin:30px auto;
 }
 
 button{
  width:100%;
- max-width:330px;
- padding:17px;
- margin:10px auto;
- display:block;
- border:1px solid white;
+ border:1px solid #ffffff80;
  border-radius:15px;
- background:#ffffffb3;
- color:#153b60;
+ padding:16px 8px;
+ background:#ffffff25;
+ color:white;
  font-size:15px;
  font-weight:bold;
+ backdrop-filter:blur(10px);
  cursor:pointer;
+ box-shadow:0 5px 18px #533b6940;
+}
+
+button:active{transform:scale(.97)}
+
+/* 첫 번째 버튼은 한 줄 전체 */
+.time-button{
+ grid-column:1/-1;
+}
+
+/* 서린과 유림을 같은 줄에 배치 */
+.bottom-buttons{
+ grid-column:1/-1;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
 }
 
 .panel{
  display:none;
- margin-top:18px;
- padding:24px 15px;
+ max-width:440px;
+ margin:18px auto;
+ padding:22px;
+ border:1px solid #ffffff70;
  border-radius:18px;
- background:#ffffff99;
- font-size:19px;
- font-weight:bold;
+ background:#ffffff25;
+ backdrop-filter:blur(12px);
  line-height:1.8;
 }
 
-.brand{
- margin-top:35px;
- font-size:13px;
- letter-spacing:4px;
- color:#315b7c;
-}
+.panel h2{margin-top:0}
+#clock{font-size:27px;font-weight:bold}
+#countdown{font-size:17px}
+.brand{margin-top:45px;font-size:15px;letter-spacing:3px}
 
-/* 새해 폭죽 화면 */
-#celebration{
- display:none;
+canvas{
  position:fixed;
- inset:0;
- z-index:10;
- background:linear-gradient(145deg,#071a3b,#123d69,#071a3b);
- color:white;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- overflow:hidden;
-}
-
-#celebration h1{
- position:relative;
- z-index:2;
- font-size:clamp(75px,19vw,150px);
- margin:0;
- color:#d9f5ff;
- text-shadow:
- 0 0 10px white,
- 0 0 25px #53caff,
- 0 0 55px #168cff;
- animation:pop 1s ease-out,glow 2s infinite alternate;
-}
-
-#celebration p{
- position:relative;
- z-index:2;
- letter-spacing:6px;
- font-weight:bold;
- font-size:16px;
-}
-
-#fireworks{
- position:absolute;
  inset:0;
  width:100%;
  height:100%;
-}
-
-@keyframes pop{
- from{transform:scale(.2);opacity:0}
- to{transform:scale(1);opacity:1}
-}
-
-@keyframes glow{
- from{filter:brightness(1)}
- to{filter:brightness(1.5)}
+ pointer-events:none;
+ z-index:5;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="cloud one"></div>
+<div class="cloud two"></div>
+<canvas id="fireworks"></canvas>
 
- <div class="subtitle">A NEW BEGINNING</div>
+<main>
 
  <div class="year">2027!!</div>
-
  <div class="main-title">새해 축하</div>
 
- <div class="subtitle">HAPPY NEW YEAR</div>
+ <div class="buttons">
 
- <div class="divider"></div>
+  <button class="time-button" onclick="toggleTime()">
+   새해시각 보기
+  </button>
 
- <div class="clock">
-  <div id="clock">00:00:00</div>
-  <div class="date" id="date"></div>
+  <button onclick="showMessage('하라')">
+   하라의 새해 축하글
+  </button>
+
+  <button onclick="showMessage('호시노')">
+   호시노의 생일 축하글
+  </button>
+
+  <div class="bottom-buttons">
+   <button onclick="showMessage('서린')">
+    서린의 새해 축하글
+   </button>
+
+   <button onclick="showMessage('유림')">
+    유림의 새해 축하글
+   </button>
+  </div>
+
  </div>
 
- <button onclick="showPanel('countdown')">
-  새해까지 남은 시간
- </button>
-
- <div class="panel" id="countdown">
-  <div id="timer">계산 중...</div>
+ <div class="panel" id="timePanel">
+  <h2>새해 시각</h2>
+  <div id="date"></div>
+  <div id="clock"></div>
+  <p id="countdown"></p>
  </div>
 
- <button onclick="showPanel('greeting')">
-  서린이가 새해 축하글
- </button>
-
- <div class="panel" id="greeting">
-  2027년도 잘 보내시고<br>
-  서린이가 응원합니다.
+ <div class="panel" id="messagePanel">
+  <h2 id="messageTitle"></h2>
+  <p id="messageText"></p>
  </div>
 
  <div class="brand">- seorin -</div>
 
-</div>
-
-<div id="celebration">
- <canvas id="fireworks"></canvas>
- <h1>2027!!!</h1>
- <p>HAPPY NEW YEAR</p>
-</div>
+</main>
 
 <script>
-const target = new Date("2027-01-01T00:00:00+09:00").getTime();
-let celebrated = false;
+const messages={
+ "하라":"새해에도 다들 좋은 하루 보내세요.",
+ "호시노":"새해 축하해! 2027년도 행복하게 보내.",
+ "서린":"2027년도 잘 보내세요.",
+ "유림":"2027년에는 보다 행복한 하루 보내세요!"
+};
 
-function showPanel(id){
- document.querySelectorAll(".panel").forEach(panel=>{
-  panel.style.display="none";
- });
-
- const panel=document.getElementById(id);
- panel.style.display="block";
+function toggleTime(){
+ const p=document.getElementById("timePanel");
+ p.style.display=p.style.display==="block"?"none":"block";
+ document.getElementById("messagePanel").style.display="none";
 }
 
-function update(){
- const now=new Date();
+function showMessage(name){
+ document.getElementById("messageTitle").textContent=
+ name+"의 새해 축하글";
+
+ document.getElementById("messageText").textContent=messages[name];
+
+ document.getElementById("messagePanel").style.display="block";
+ document.getElementById("timePanel").style.display="none";
+}
+
+const target=new Date("2027-01-01T00:00:00+09:00").getTime();
+let celebrated=false;
+
+function updateClock(){
+ const now=Date.now();
+
+ document.getElementById("date").textContent=
+ new Date().toLocaleDateString("ko-KR",{timeZone:"Asia/Seoul"});
 
  document.getElementById("clock").textContent=
- now.toLocaleTimeString("ko-KR",{
+ new Date().toLocaleTimeString("ko-KR",{
   timeZone:"Asia/Seoul",
   hour12:false
  });
 
- document.getElementById("date").textContent=
- now.toLocaleDateString("ko-KR",{
-  timeZone:"Asia/Seoul",
-  year:"numeric",
-  month:"long",
-  day:"numeric",
-  weekday:"long"
- });
+ const diff=target-now;
 
- const remaining=target-Date.now();
+ if(diff>0){
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000);
+  const s=Math.floor(diff%60000/1000);
 
- if(remaining>0){
-  const d=Math.floor(remaining/86400000);
-  const h=Math.floor(remaining%86400000/3600000);
-  const m=Math.floor(remaining%3600000/60000);
-  const s=Math.floor(remaining%60000/1000);
-
-  document.getElementById("timer").textContent=
-   `${d}일 ${h}시간 ${m}분 ${s}초`;
+  document.getElementById("countdown").textContent=
+  `2027년까지 ${d}일 ${h}시간 ${m}분 ${s}초`;
  }else{
-  document.getElementById("timer").textContent=
-   "HAPPY NEW YEAR 2027!!!";
+  document.getElementById("countdown").textContent=
+  "2027년 새해가 밝았습니다!";
 
   if(!celebrated){
    celebrated=true;
@@ -267,75 +255,76 @@ function update(){
  }
 }
 
-function startCelebration(){
- const screen=document.getElementById("celebration");
- screen.style.display="flex";
+setInterval(updateClock,1000);
+updateClock();
 
- const canvas=document.getElementById("fireworks");
- const ctx=canvas.getContext("2d");
+for(let i=0;i<35;i++){
+ const s=document.createElement("div");
+ s.className="sparkle";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+ document.body.appendChild(s);
+}
+
+function startCelebration(){
+ const c=document.getElementById("fireworks");
+ const ctx=c.getContext("2d");
+
+ c.width=innerWidth;
+ c.height=innerHeight;
 
  let particles=[];
 
- function resize(){
-  canvas.width=window.innerWidth;
-  canvas.height=window.innerHeight;
- }
+ for(let j=0;j<9;j++){
+  const x=Math.random()*c.width;
+  const y=Math.random()*c.height*.55;
 
- resize();
- window.addEventListener("resize",resize);
-
- function burst(){
-  const x=Math.random()*canvas.width;
-  const y=Math.random()*canvas.height*.65;
-  const hue=Math.random()*360;
-
-  for(let i=0;i<85;i++){
-   const angle=Math.PI*2*i/85;
-   const speed=2+Math.random()*5;
+  for(let i=0;i<65;i++){
+   const a=Math.PI*2*i/65;
+   const speed=1+Math.random()*4;
 
    particles.push({
     x,y,
-    vx:Math.cos(angle)*speed,
-    vy:Math.sin(angle)*speed,
-    life:80,
-    hue
+    vx:Math.cos(a)*speed,
+    vy:Math.sin(a)*speed,
+    life:90,
+    color:["#fff","#ffd2e8","#ffe5a8","#d9c5ff"][j%4]
    });
   }
  }
 
- let lastBurst=0;
+ let frame=0;
 
- function animate(time){
-  ctx.fillStyle="rgba(7,26,59,0.2)";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-
-  if(time-lastBurst>650){
-   burst();
-   lastBurst=time;
-  }
+ function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
 
   particles.forEach(p=>{
    p.x+=p.vx;
    p.y+=p.vy;
-   p.vy+=0.025;
+   p.vy+=.025;
    p.life--;
 
+   ctx.globalAlpha=Math.max(0,p.life/90);
+   ctx.fillStyle=p.color;
    ctx.beginPath();
-   ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
-   ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life/80})`;
+   ctx.arc(p.x,p.y,2,0,Math.PI*2);
    ctx.fill();
   });
 
+  ctx.globalAlpha=1;
   particles=particles.filter(p=>p.life>0);
+  frame++;
 
-  requestAnimationFrame(animate);
+  if(frame<150&&particles.length){
+   requestAnimationFrame(draw);
+  }else{
+   ctx.clearRect(0,0,c.width,c.height);
+  }
  }
 
- requestAnimationFrame(animate);
+ draw();
 }
-
-update();
-setInterval(update,250);
 </script>
 
 </body>
